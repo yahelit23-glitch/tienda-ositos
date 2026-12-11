@@ -21,7 +21,8 @@ function Articulos() {
   const [busqueda, setBusqueda] = useState("");
   const [busquedaAplicada, setBusquedaAplicada] = useState("");
 
-  const API = "http://localhost:3001/api";
+  // API publicada en Render
+  const API = "https://tienda-ositos.onrender.com/api";
 
   useEffect(() => {
     cargarDatos();
@@ -45,6 +46,7 @@ function Articulos() {
 
       setCategorias(datosCategorias);
       setArticulos(datosArticulos);
+
     } catch (error) {
       console.error("Error:", error);
       alert("No se pudieron cargar las categorías y los artículos");
@@ -140,7 +142,8 @@ function Articulos() {
       );
 
       limpiarFormulario();
-      cargarDatos();
+      await cargarDatos();
+
     } catch (error) {
       console.error("Error:", error);
       alert(error.message);
@@ -169,7 +172,10 @@ function Articulos() {
       setTipoImagen("");
     }
 
-    window.scrollTo({ top: 0, behavior: "smooth" });
+    window.scrollTo({
+      top: 0,
+      behavior: "smooth"
+    });
   };
 
   const eliminarArticulo = async (id) => {
@@ -193,7 +199,8 @@ function Articulos() {
       }
 
       alert("Artículo eliminado correctamente");
-      cargarDatos();
+      await cargarDatos();
+
     } catch (error) {
       console.error("Error:", error);
       alert(error.message);
@@ -234,7 +241,10 @@ function Articulos() {
             </div>
 
             <div>
-              <h2>{idEditar ? "Editar artículo" : "Registrar artículo"}</h2>
+              <h2>
+                {idEditar ? "Editar artículo" : "Registrar artículo"}
+              </h2>
+
               <p>
                 {idEditar
                   ? "Modifica la información del artículo seleccionado."
@@ -324,17 +334,22 @@ function Articulos() {
 
           <div className="campo-articulo campo-imagen-articulo">
             <label>Fotografía del artículo</label>
+
             <input
               type="file"
               accept="image/*"
               onChange={seleccionarImagen}
             />
-            <small>Formatos de imagen permitidos. Tamaño máximo: 5 MB.</small>
+
+            <small>
+              Formatos de imagen permitidos. Tamaño máximo: 5 MB.
+            </small>
           </div>
 
           {vistaPrevia && (
             <div className="vista-previa-articulo">
               <p>Vista previa de la fotografía</p>
+
               <img
                 src={vistaPrevia}
                 alt="Vista previa del artículo"
@@ -343,6 +358,7 @@ function Articulos() {
           )}
 
           <div className="botones-articulo">
+
             <button type="submit" className="btn-guardar-articulo">
               {idEditar ? "✓ Actualizar artículo" : "＋ Guardar artículo"}
             </button>
@@ -354,6 +370,7 @@ function Articulos() {
             >
               {idEditar ? "Cancelar edición" : "Limpiar"}
             </button>
+
           </div>
 
         </form>
@@ -372,7 +389,9 @@ function Articulos() {
             </span>
           </div>
 
+          {/* BUSCADOR */}
           <form className="buscador-articulos" onSubmit={buscarArticulo}>
+
             <input
               type="number"
               min="1"
@@ -392,11 +411,13 @@ function Articulos() {
             >
               Limpiar
             </button>
+
           </form>
 
           <div className="resumen-articulos">
             <span>
-              Total de artículos: <strong>{articulosFiltrados.length}</strong>
+              Total de artículos:
+              <strong> {articulosFiltrados.length}</strong>
             </span>
 
             {busquedaAplicada && (
@@ -406,6 +427,7 @@ function Articulos() {
             )}
           </div>
 
+          {/* TABLA */}
           {cargando ? (
             <div className="mensaje-articulos">
               Cargando artículos...
@@ -418,6 +440,7 @@ function Articulos() {
             </div>
           ) : (
             <div className="tabla-articulos">
+
               <table>
                 <thead>
                   <tr>
@@ -436,6 +459,7 @@ function Articulos() {
                 <tbody>
                   {articulosFiltrados.map((articulo) => (
                     <tr key={articulo.id_peluche}>
+
                       <td>
                         <span className="id-articulo">
                           #{articulo.id_peluche}
@@ -478,6 +502,7 @@ function Articulos() {
 
                       <td>
                         <div className="acciones-articulo">
+
                           <button
                             type="button"
                             className="btn-editar-articulo"
@@ -495,12 +520,15 @@ function Articulos() {
                           >
                             🗑️ Eliminar
                           </button>
+
                         </div>
                       </td>
+
                     </tr>
                   ))}
                 </tbody>
               </table>
+
             </div>
           )}
 

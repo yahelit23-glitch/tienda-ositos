@@ -13,7 +13,8 @@ function Fabricantes() {
   const [busqueda, setBusqueda] = useState("");
   const [busquedaAplicada, setBusquedaAplicada] = useState("");
 
-  const API = "http://localhost:3001/api/categorias";
+  // API publicada en Render
+  const API = "https://tienda-ositos.onrender.com/api/categorias";
 
   useEffect(() => {
     cargarCategorias();
@@ -22,6 +23,7 @@ function Fabricantes() {
   const cargarCategorias = async () => {
     try {
       setCargando(true);
+
       const respuesta = await fetch(API);
 
       if (!respuesta.ok) {
@@ -86,7 +88,7 @@ function Fabricantes() {
       );
 
       limpiarFormulario();
-      cargarCategorias();
+      await cargarCategorias();
     } catch (error) {
       console.error("Error:", error);
       alert(error.message);
@@ -97,14 +99,19 @@ function Fabricantes() {
     setIdEditar(categoria.id_categoria);
     setNombre(categoria.nombre_categoria || "");
     setDescripcion(categoria.descripcion || "");
+
     setFecha(
       categoria.fecha_registro
         ? String(categoria.fecha_registro).slice(0, 10)
         : ""
     );
+
     setEstado(categoria.estado || "Activo");
 
-    window.scrollTo({ top: 0, behavior: "smooth" });
+    window.scrollTo({
+      top: 0,
+      behavior: "smooth"
+    });
   };
 
   const eliminarCategoria = async (id) => {
@@ -124,7 +131,9 @@ function Fabricantes() {
       }
 
       alert("Categoría eliminada correctamente");
-      cargarCategorias();
+
+      await cargarCategorias();
+
       if (String(idEditar) === String(id)) {
         limpiarFormulario();
       }
@@ -155,7 +164,9 @@ function Fabricantes() {
         <span className="etiqueta-administracion">
           PANEL DE ADMINISTRACIÓN
         </span>
+
         <h1>Gestión de categorías</h1>
+
         <p>
           Organiza y administra las categorías de los ositos de peluche.
         </p>
@@ -168,10 +179,12 @@ function Fabricantes() {
 
           <div className="titulo-panel-fabricante">
             <div className="icono-panel">🧸</div>
+
             <div>
               <h2>
                 {idEditar ? "Editar categoría" : "Registrar categoría"}
               </h2>
+
               <p>Completa los datos del formulario</p>
             </div>
           </div>
@@ -182,6 +195,7 @@ function Fabricantes() {
 
               <div className="campo-fabricante">
                 <label>Nombre de la categoría</label>
+
                 <input
                   type="text"
                   value={nombre}
@@ -193,6 +207,7 @@ function Fabricantes() {
 
               <div className="campo-fabricante">
                 <label>Descripción</label>
+
                 <textarea
                   value={descripcion}
                   onChange={(e) => setDescripcion(e.target.value)}
@@ -203,6 +218,7 @@ function Fabricantes() {
 
               <div className="campo-fabricante">
                 <label>Fecha de registro</label>
+
                 <input
                   type="date"
                   value={fecha}
@@ -212,6 +228,7 @@ function Fabricantes() {
 
               <div className="campo-fabricante">
                 <label>Estado de la categoría</label>
+
                 <select
                   value={estado}
                   onChange={(e) => setEstado(e.target.value)}
@@ -263,6 +280,7 @@ function Fabricantes() {
           >
             <div className="input-busqueda-fabricante">
               <span>⌕</span>
+
               <input
                 type="number"
                 min="1"
@@ -300,7 +318,9 @@ function Fabricantes() {
 
           {/* TABLA */}
           {cargando ? (
-            <p className="mensaje-fabricantes">Cargando categorías...</p>
+            <p className="mensaje-fabricantes">
+              Cargando categorías...
+            </p>
           ) : categoriasFiltradas.length === 0 ? (
             <div className="sin-categorias">
               <span>🧸</span>
@@ -334,7 +354,9 @@ function Fabricantes() {
                         {categoria.nombre_categoria}
                       </td>
 
-                      <td>{categoria.descripcion || "Sin descripción"}</td>
+                      <td>
+                        {categoria.descripcion || "Sin descripción"}
+                      </td>
 
                       <td>
                         {categoria.fecha_registro

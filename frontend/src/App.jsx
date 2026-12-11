@@ -22,6 +22,7 @@ function App() {
 
   const cambiarSeccion = (seccion) => {
     setSeccionActiva(seccion);
+
     window.scrollTo({
       top: 0,
       behavior: "smooth"
@@ -36,17 +37,30 @@ function App() {
       />
 
       <main>
-        {seccionActiva === "inicio" && <Inicio cambiarSeccion={cambiarSeccion} />}
+        {seccionActiva === "inicio" && (
+          <Inicio cambiarSeccion={cambiarSeccion} />
+        )}
+
         {seccionActiva === "nosotros" && <Nosotros />}
+
         {seccionActiva === "mision-vision" && <MisionVision />}
+
         {seccionActiva === "servicios-productos" && <ServiciosProductos />}
+
         {seccionActiva === "clientes-aliados" && <ClientesAliados />}
+
         {seccionActiva === "galeria" && <Galeria />}
+
         {seccionActiva === "testimonios" && <Testimonios />}
+
         {seccionActiva === "contacto" && <Contacto />}
+
         {seccionActiva === "redes-sociales" && <RedesSociales />}
+
         {seccionActiva === "privacidad" && <AvisoPrivacidad />}
+
         {seccionActiva === "fabricantes" && <Fabricantes />}
+
         {seccionActiva === "articulos" && <Articulos />}
       </main>
 
