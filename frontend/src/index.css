@@ -41,3 +41,19 @@ img {
 #root {
   min-height: 100vh;
 }
+
+/* MENÚ SUPERIOR FIJO */
+.encabezado-tienda {
+  position: sticky;
+  top: 0;
+  z-index: 9999;
+  width: 100%;
+}
+
+/* Navegación visible */
+.navegacion-tienda {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px;
+}

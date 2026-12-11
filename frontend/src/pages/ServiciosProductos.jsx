@@ -9,7 +9,9 @@ function ServiciosProductos() {
   useEffect(() => {
     const cargarProductos = async () => {
       try {
-        const respuesta = await fetch("http://localhost:3001/api/articulos");
+        const respuesta = await fetch(
+          "https://tienda-ositos.onrender.com/api/peluches"
+        );
 
         if (!respuesta.ok) {
           throw new Error("No se pudieron cargar los productos");
@@ -60,8 +62,6 @@ function ServiciosProductos() {
 
   return (
     <section className="seccion servicios-productos">
-
-      {/* ENCABEZADO */}
       <header className="sp-encabezado">
         <span className="sp-etiqueta">TIENDA DE OSITOS / CATÁLOGO</span>
 
@@ -75,7 +75,6 @@ function ServiciosProductos() {
         </p>
       </header>
 
-      {/* SERVICIOS */}
       <div className="sp-bloque">
         <div className="sp-titulo-bloque">
           <div>
@@ -93,18 +92,14 @@ function ServiciosProductos() {
               key={servicio.numero}
             >
               <span className="sp-numero">{servicio.numero}</span>
-
               <div className="sp-icono">{servicio.icono}</div>
-
               <h3>{servicio.titulo}</h3>
-
               <p>{servicio.descripcion}</p>
             </article>
           ))}
         </div>
       </div>
 
-      {/* PRODUCTOS */}
       <div className="sp-bloque">
         <div className="sp-titulo-bloque">
           <div>
@@ -123,19 +118,16 @@ function ServiciosProductos() {
           <div className="sp-vacio">
             <span>🧸</span>
             <h3>¡Próximamente tendremos más ositos!</h3>
-            <p>
-              Estamos preparando nuestro catálogo para ti.
-            </p>
+            <p>Estamos preparando nuestro catálogo para ti.</p>
           </div>
         ) : (
           <div className="sp-productos">
             {productos.map((producto) => (
               <article
                 className="sp-tarjeta-producto"
-                key={producto.idarticulo}
+                key={producto.id_peluche}
               >
                 <div className="sp-imagen-contenedor">
-
                   {producto.imagen_base64 && producto.tipo_imagen ? (
                     <img
                       src={`data:${producto.tipo_imagen};base64,${producto.imagen_base64}`}
@@ -156,16 +148,19 @@ function ServiciosProductos() {
 
                 <div className="sp-info-producto">
                   <span className="sp-categoria">
-                    PELUCHE Y TERNURA
+                    {producto.nombre_categoria || "PELUCHE Y TERNURA"}
                   </span>
 
                   <h3>{producto.nombre}</h3>
 
                   <div className="sp-fabricante">
-                    <span>Marca o fabricante</span>
-                    <strong>
-                      {producto.fabricante || "Nuestra tienda"}
-                    </strong>
+                    <span>Tamaño</span>
+                    <strong>{producto.tamano || "No especificado"}</strong>
+                  </div>
+
+                  <div className="sp-fabricante">
+                    <span>Color</span>
+                    <strong>{producto.color || "No especificado"}</strong>
                   </div>
 
                   <div className="sp-precio">
@@ -178,7 +173,6 @@ function ServiciosProductos() {
           </div>
         )}
       </div>
-
     </section>
   );
 }

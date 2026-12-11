@@ -13,20 +13,15 @@ function LogoOsito() {
       <circle cx="88" cy="30" r="15" fill="#d8c2ed" />
       <circle cx="32" cy="30" r="8" fill="#f8eefa" />
       <circle cx="88" cy="30" r="8" fill="#f8eefa" />
-
       <ellipse cx="60" cy="78" rx="32" ry="29" fill="#c49b78" />
       <ellipse cx="60" cy="48" rx="31" ry="29" fill="#d9b493" />
-
       <ellipse cx="49" cy="48" rx="3" ry="4" fill="#49352e" />
       <ellipse cx="71" cy="48" rx="3" ry="4" fill="#49352e" />
-
       <ellipse cx="60" cy="59" rx="12" ry="9" fill="#f5dfcb" />
       <ellipse cx="60" cy="56" rx="4" ry="3" fill="#65443a" />
       <path d="M56 61 Q60 66 64 61" fill="none" stroke="#65443a" strokeWidth="2" strokeLinecap="round" />
-
       <ellipse cx="39" cy="57" rx="6" ry="3" fill="#eaa9a9" opacity=".7" />
       <ellipse cx="81" cy="57" rx="6" ry="3" fill="#eaa9a9" opacity=".7" />
-
       <path d="M43 88 Q60 99 77 88" fill="none" stroke="#a77c62" strokeWidth="2" strokeLinecap="round" />
       <path d="M60 83 C48 73 39 84 60 98 C81 84 72 73 60 83Z" fill="#b89bd8" />
     </svg>
